@@ -1,43 +1,51 @@
-import { Header } from "@/components/header";
 import { Button } from "@/components/ui/button";
+import { CursorLogo } from "@/components/cursor-logo";
 import { Folder, GitFork, Terminal } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="dark">
-      <Header />
-      <main className="flex min-h-screen w-full flex-col items-center bg-background p-4 text-foreground pt-24">
-        <div className="w-full max-w-4xl">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-2 mb-8">
+    <div className="flex min-h-screen flex-col">
+      <main className="flex flex-1 flex-col items-center justify-center bg-background text-foreground">
+        <div className="flex flex-col items-center gap-6">
+          <div className="flex flex-col items-center gap-2">
+            <CursorLogo className="h-16 w-16 text-foreground" />
+            <h1 className="text-2xl font-semibold tracking-tighter">CURSOR</h1>
+            <p className="text-sm text-muted-foreground">
+              Free Plan{" "}
+              <a href="#" className="underline hover:text-foreground">
+                Upgrade
+              </a>
+            </p>
+          </div>
+          <div className="grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-4">
             <Button
               variant="outline"
-              className="h-24 w-full flex-col justify-center gap-2 border-dashed bg-card hover:border-solid hover:bg-muted"
+              className="h-20 w-40 flex-col justify-center gap-2 border-dashed bg-card hover:border-solid hover:bg-muted"
             >
               <Folder size={20} />
               <span>Open project</span>
             </Button>
             <Button
               variant="outline"
-              className="h-24 w-full flex-col justify-center gap-2 border-dashed bg-card hover:border-solid hover:bg-muted"
+              className="h-20 w-40 flex-col justify-center gap-2 border-dashed bg-card hover:border-solid hover:bg-muted"
             >
               <GitFork size={20} />
               <span>Clone repo</span>
             </Button>
             <Button
               variant="outline"
-              className="h-24 w-full flex-col justify-center gap-2 border-dashed bg-card hover:border-solid hover:bg-muted"
+              className="h-20 w-40 flex-col justify-center gap-2 border-dashed bg-card hover:border-solid hover:bg-muted"
             >
               <Terminal size={20} />
               <span>Connect via SSH</span>
             </Button>
           </div>
-
-          <div className="mt-8 w-full">
-            <h2 className="mb-4 text-sm text-muted-foreground">
+          <div className="mt-4 w-full max-w-lg">
+            <h2 className="mb-2 text-xs text-muted-foreground">
               Recent projects
             </h2>
-            <div className="space-y-3">
-              <div className="flex justify-between text-sm">
+            <div className="space-y-2 text-sm">
+              <div className="flex justify-between">
                 <a href="#" className="hover:underline">
                   inspo
                 </a>
