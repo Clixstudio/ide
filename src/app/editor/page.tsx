@@ -6,9 +6,11 @@ import {
   Search,
   GitBranch,
   HardDrive,
+  Maximize,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { useState } from "react";
 
 const fileExplorerItems = [
   { icon: ChevronDown, label: "INPSO", indent: false, open: true },
@@ -23,21 +25,29 @@ const fileExplorerItems = [
 ];
 
 export default function EditorPage() {
+    const [isFullScreen, setIsFullScreen] = useState(false);
+
+    const toggleFullScreen = () => {
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+            setIsFullScreen(true);
+        } else {
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+                setIsFullScreen(false);
+            }
+        }
+    };
+
   return (
     <div className="flex h-screen bg-background text-foreground pt-12 pb-8">
       {/* Left Sidebar */}
       <div className="w-60 bg-zinc-900/50 flex flex-col border-r border-border">
-        <div className="p-2">
-          <Input placeholder="Search" className="h-8 bg-zinc-800 border-zinc-700" />
-        </div>
-        <div className="p-2 flex items-center justify-between">
+        <div className="p-2 flex items-center justify-center">
           <div className="flex items-center gap-2">
             <Button variant="ghost" size="icon" className="h-6 w-6"><Search className="h-4 w-4" /></Button>
             <Button variant="ghost" size="icon" className="h-6 w-6"><GitBranch className="h-4 w-4" /></Button>
             <Button variant="ghost" size="icon" className="h-6 w-6"><HardDrive className="h-4 w-4" /></Button>
-          </div>
-          <div>
-            <Button variant="ghost" size="icon" className="h-6 w-6"><ChevronDown className="h-4 w-4" /></Button>
           </div>
         </div>
         <div className="flex-1 overflow-y-auto">
@@ -63,7 +73,12 @@ export default function EditorPage() {
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col">
+      <div className="flex-1 flex flex-col relative">
+        <div className="absolute top-2 right-2">
+            <Button variant="ghost" size="icon" onClick={toggleFullScreen} className="h-8 w-8">
+                <Maximize size={16} />
+            </Button>
+        </div>
         {/* This area is now blank, ready for your content */}
       </div>
     </div>
