@@ -15,7 +15,7 @@ export function Footer() {
                     <span>main</span>
                 </div>
                 <div className="flex items-center gap-2">
-                    <span>Cursor Tab</span>
+                    <span>Edge Tab</span>
                     <Bell size={16} />
                 </div>
             </div>

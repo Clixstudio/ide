@@ -5,7 +5,7 @@ import { TopBar } from '@/components/top-bar';
 import { Footer } from '@/components/footer';
 
 export const metadata: Metadata = {
-  title: 'Cursor',
+  title: 'Edge',
   description: 'A new way to code.',
 };
 

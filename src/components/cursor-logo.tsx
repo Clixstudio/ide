@@ -1,6 +1,6 @@
 import * as React from "react";
 
-export function CursorLogo(props: React.SVGProps<SVGSVGElement>) {
+export function EdgeLogo(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       viewBox="0 0 128 128"

@@ -1,15 +1,15 @@
 import { Button } from "@/components/ui/button";
-import { CursorLogo } from "@/components/cursor-logo";
+import { EdgeLogo } from "@/components/edge-logo";
 import { Folder, GitFork, Terminal } from "lucide-react";
 
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col">
       <main className="flex flex-1 flex-col items-center justify-center bg-background text-foreground">
-        <div className="flex flex-col items-center gap-6">
-          <div className="flex flex-col items-center gap-2">
-            <CursorLogo className="h-16 w-16 text-foreground" />
-            <h1 className="text-2xl font-semibold tracking-tighter">CURSOR</h1>
+        <div className="flex flex-col items-start gap-6">
+          <div className="flex flex-col items-start gap-2">
+            <EdgeLogo className="h-16 w-16 text-foreground" />
+            <h1 className="text-2xl font-semibold tracking-tighter">EDGE</h1>
             <p className="text-sm text-muted-foreground">
               Free Plan{" "}
               <a href="#" className="underline hover:text-foreground">
