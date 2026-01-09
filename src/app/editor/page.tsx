@@ -3,7 +3,6 @@ import {
   File,
   ChevronDown,
   ChevronRight,
-  Search,
   GitBranch,
   HardDrive,
 } from "lucide-react";
@@ -28,7 +27,7 @@ export default function EditorPage() {
       <div className="w-60 bg-zinc-900/50 flex flex-col border-r border-border">
         <div className="p-2 flex items-center justify-center">
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" className="h-6 w-6"><Search className="h-4 w-4" /></Button>
+            <Button variant="ghost" size="icon" className="h-6 w-6"><File className="h-4 w-4" /></Button>
             <Button variant="ghost" size="icon" className="h-6 w-6"><GitBranch className="h-4 w-4" /></Button>
             <Button variant="ghost" size="icon" className="h-6 w-6"><HardDrive className="h-4 w-4" /></Button>
           </div>
