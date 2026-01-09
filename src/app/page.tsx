@@ -1,29 +1,33 @@
 import { Button } from "@/components/ui/button";
 import { EdgeLogo } from "@/components/edge-logo";
 import { Folder, GitFork, Terminal } from "lucide-react";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col pt-12">
       <main className="flex flex-1 flex-col items-center justify-center bg-background text-foreground">
-        <div className="flex flex-col items-start gap-6">
-          <div className="flex flex-col items-start gap-2">
+        <div className="flex flex-col items-center gap-6">
+          <div className="flex flex-col items-center gap-2">
             <EdgeLogo className="h-16 w-16 text-foreground" />
             <h1 className="text-2xl font-semibold tracking-tighter">EDGE</h1>
             <p className="text-sm text-muted-foreground">
               Free Plan{" "}
-              <a href="#" className="underline hover:text-foreground">
+              <Link href="#" className="underline hover:text-foreground">
                 Upgrade
-              </a>
+              </Link>
             </p>
           </div>
           <div className="grid grid-cols-1 gap-2 md:grid-cols-3 md:gap-4">
             <Button
               variant="outline"
               className="h-20 w-40 flex-col justify-center gap-2 border-dashed bg-card hover:border-solid hover:bg-muted"
+              asChild
             >
-              <Folder size={20} />
-              <span>Open project</span>
+              <Link href="/editor">
+                <Folder size={20} />
+                <span>Open project</span>
+              </Link>
             </Button>
             <Button
               variant="outline"
