@@ -1,63 +1,52 @@
 "use client";
 
-import { useState } from "react";
-import type { ChangeEvent, FormEvent } from "react";
+import { Folder, GitFork, Terminal } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { CursorLogo } from "@/components/cursor-logo";
 
 export default function Home() {
-  const [inputValue, setInputValue] = useState("");
-  const [submittedText, setSubmittedText] = useState("");
-
-  const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
-    setInputValue(e.target.value);
-  };
-
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setSubmittedText(inputValue);
-  };
-
   return (
-    <main className="flex min-h-screen w-full items-center justify-center bg-background p-4">
-      <Card className="w-full max-w-md shadow-lg">
-        <CardHeader>
-          <CardTitle className="text-3xl font-headline tracking-tight">Blanc Canvas</CardTitle>
-          <CardDescription>A simple space to write and see your text.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-6">
-            <div className="space-y-2">
-              <Label htmlFor="text-input">Your Text</Label>
-              <Input
-                id="text-input"
-                type="text"
-                placeholder="Type something here..."
-                value={inputValue}
-                onChange={handleInputChange}
-              />
-            </div>
-            <Button type="submit" className="w-full">
-              Submit
-            </Button>
-          </form>
+    <div className="dark">
+      <main className="flex min-h-screen w-full flex-col items-center justify-center bg-background p-4 text-foreground">
+        <div className="flex flex-col items-center gap-8">
+          <div className="flex flex-col items-center gap-2">
+            <CursorLogo className="h-10 w-10 text-foreground" />
+            <h1 className="text-2xl font-semibold tracking-tighter">CURSOR</h1>
+            <p className="text-sm text-muted-foreground">
+              Free Plan
+              <span className="mx-1">•</span>
+              <a href="#" className="underline hover:text-foreground">
+                Upgrade
+              </a>
+            </p>
+          </div>
 
-          {submittedText && (
-            <div className="mt-6 w-full rounded-md border bg-muted p-4">
-              <p className="text-sm text-muted-foreground">You submitted:</p>
-              <p className="mt-1 text-lg font-medium text-foreground break-words">{submittedText}</p>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-2">
+            <Button variant="outline" className="h-24 w-48 flex-col justify-center gap-2 border-dashed bg-card hover:border-solid hover:bg-muted">
+              <Folder size={20} />
+              <span>Open project</span>
+            </Button>
+            <Button variant="outline" className="h-24 w-48 flex-col justify-center gap-2 border-dashed bg-card hover:border-solid hover:bg-muted">
+              <GitFork size={20} />
+              <span>Clone repo</span>
+            </Button>
+            <Button variant="outline" className="h-24 w-48 flex-col justify-center gap-2 border-dashed bg-card hover:border-solid hover:bg-muted">
+              <Terminal size={20} />
+              <span>Connect via SSH</span>
+            </Button>
+          </div>
+
+          <div className="mt-8 w-full max-w-lg">
+            <h2 className="mb-4 text-sm text-muted-foreground">Recent projects</h2>
+            <div className="space-y-3">
+              <div className="flex justify-between text-sm">
+                <a href="#" className="hover:underline">inspo</a>
+                <span className="text-muted-foreground">C:\Users\HP\Documents</span>
+              </div>
             </div>
-          )}
-        </CardContent>
-      </Card>
-    </main>
+          </div>
+        </div>
+      </main>
+    </div>
   );
 }
