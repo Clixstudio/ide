@@ -6,11 +6,8 @@ import {
   Search,
   GitBranch,
   HardDrive,
-  Maximize,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { useState } from "react";
 
 const fileExplorerItems = [
   { icon: ChevronDown, label: "INPSO", indent: false, open: true },
@@ -25,20 +22,6 @@ const fileExplorerItems = [
 ];
 
 export default function EditorPage() {
-    const [isFullScreen, setIsFullScreen] = useState(false);
-
-    const toggleFullScreen = () => {
-        if (!document.fullscreenElement) {
-            document.documentElement.requestFullscreen();
-            setIsFullScreen(true);
-        } else {
-            if (document.exitFullscreen) {
-                document.exitFullscreen();
-                setIsFullScreen(false);
-            }
-        }
-    };
-
   return (
     <div className="flex h-screen bg-background text-foreground pt-12 pb-8">
       {/* Left Sidebar */}
@@ -74,11 +57,6 @@ export default function EditorPage() {
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col relative">
-        <div className="absolute top-2 right-2">
-            <Button variant="ghost" size="icon" onClick={toggleFullScreen} className="h-8 w-8">
-                <Maximize size={16} />
-            </Button>
-        </div>
         {/* This area is now blank, ready for your content */}
       </div>
     </div>
