@@ -70,7 +70,7 @@ export default function EditorPage() {
   return (
     <div className="flex h-screen bg-background text-foreground pt-12 pb-8">
       {/* Left Sidebar */}
-      <div className="w-64 bg-zinc-900/50 flex flex-col border-r border-border">
+      <div className="w-60 bg-zinc-900/50 flex flex-col border-r border-border">
         <div className="p-2">
           <Input placeholder="Search" className="h-8 bg-zinc-800 border-zinc-700" />
         </div>
@@ -168,136 +168,18 @@ export default function EditorPage() {
             </nav>
           </div>
 
-          <div className="w-1/2 flex flex-col">
+          <div className="flex-1 flex flex-col">
             <div className="flex-1 p-6 overflow-y-auto">
-              <h2 className="text-xl font-bold mb-6">General</h2>
-
-              <div className="space-y-6">
-                <div>
-                  <h3 className="text-md font-semibold">Manage Account</h3>
-                  <div className="flex items-center justify-between mt-2 text-sm">
-                    <p className="text-muted-foreground">Manage your account and billing</p>
-                    <Button variant="outline">Open</Button>
-                  </div>
-                </div>
-
-                <div>
-                  <h3 className="text-md font-semibold">Upgrade to Pro</h3>
-                  <div className="flex items-center justify-between mt-2 text-sm">
-                    <p className="text-muted-foreground">Entry-level plan with access to premium models, unlimited Tab completions, and more.</p>
-                    <Button>Upgrade</Button>
-                  </div>
-                </div>
-                
-                 <div>
-                  <h3 className="text-md font-semibold">Upgrade to Ultra</h3>
-                  <div className="flex items-center justify-between mt-2 text-sm">
-                    <p className="text-muted-foreground">Get maximum value with 20x usage limits and early access to advanced features.</p>
-                    <Button>Upgrade</Button>
-                  </div>
-                </div>
-
-                <Separator />
-
-                <h3 className="text-md font-semibold">Preferences</h3>
-                <div className="flex items-center justify-between mt-2 text-sm">
-                  <div>
-                    <h4 className="font-medium">Sync layouts across windows</h4>
-                    <p className="text-muted-foreground">When enabled, all windows share the same layout</p>
-                  </div>
-                  <Switch defaultChecked />
-                </div>
-                <div className="flex items-center justify-between mt-2 text-sm">
-                     <h4 className="font-medium">Editor Settings</h4>
-                    <p className="text-muted-foreground">Configure font, formatting, minimap and more</p>
-                    <Button variant="outline">Open</Button>
-                </div>
-                 <div className="flex items-center justify-between mt-2 text-sm">
-                     <h4 className="font-medium">Keyboard Shortcuts</h4>
-                    <p className="text-muted-foreground">Configure keyboard shortcuts</p>
-                    <Button variant="outline">Open</Button>
-                </div>
-                 <div className="flex items-center justify-between mt-2 text-sm">
-                     <h4 className="font-medium">Import Settings from VS Code</h4>
-                    <p className="text-muted-foreground">Import settings, extensions, and keybindings from VS Code</p>
-                    <Button variant="outline">Import</Button>
-                </div>
-                <div className="flex items-center justify-between mt-2 text-sm">
-                     <h4 className="font-medium">Reset "Don't Ask Again" Dialogs</h4>
-                    <p className="text-muted-foreground">See warnings and tips that you've hidden</p>
-                    <Button variant="outline">Show</Button>
-                </div>
-
-                <Separator />
-
-                <h3 className="text-md font-semibold">Notifications</h3>
-                <div className="flex items-center justify-between mt-2 text-sm">
-                    <div>
-                        <h4 className="font-medium">System Notifications</h4>
-                        <p className="text-muted-foreground">Show system notifications when Agent completes or needs attention</p>
-                    </div>
-                  <Switch />
-                </div>
-                <div className="flex items-center justify-between mt-2 text-sm">
-                    <div>
-                        <h4 className="font-medium">System Tray Icon</h4>
-                    </div>
-                  <Switch />
-                </div>
-              </div>
-
+              {/* This area is now blank */}
             </div>
             <div className="border-t border-border p-4 flex items-center justify-between text-sm">
               <p className="text-muted-foreground">Ctrl+K to generate command</p>
             </div>
           </div>
-
-          <div className="w-1/4 flex flex-col bg-zinc-900/50 border-l border-border">
-             <div className="p-2 border-b border-border flex justify-between items-center">
-                <div className="flex items-center gap-2">
-                    <span>w project manager with app builder</span>
-                </div>
-                <div>
-                     <Button variant="ghost" size="icon" className="h-6 w-6"><Plus className="h-4 w-4" /></Button>
-                </div>
-             </div>
-             <div className="flex-1 p-4 space-y-4 text-sm overflow-y-auto">
-                <p>when npm run build seeing error and used thid installe method npm run installall fix and run web</p>
-                <div className="bg-zinc-800 p-2 rounded-md font-mono text-xs">
-                    <p className="text-green-400">&gt; import &#123; Zap, GitBranch, Globe, Databa</p>
-                    <p className="text-red-400">- import &#123; Zap, GitBranch, Globe, Databa</p>
-                </div>
-                <div className="bg-zinc-800 p-2 rounded-md font-mono text-xs">
-                    <p>LogicToolbar.tsx +1-1</p>
-                    <p>nodes: [</p>
-                    <p>&#123; type: 'action' as NodeType, ic</p>
-                    <p>&#123; type: 'action' as NodeType, ic</p>
-                    <p>&#123; type: 'navigation' as NodeType</p>
-                    <p>]</p>
-                </div>
-                <div>
-                    <p>Found 5 errors in components</p>
-                    <p>Ran command: cd, npm run</p>
-                    <div className="bg-zinc-800 p-2 rounded-md font-mono text-xs mt-2">
-                        <p>$ cd web &amp;&amp; npm run build</p>
-                        <p className="text-red-500">-&gt; FullyQualifiedErrorId : InvalidEndDFLine</p>
-                    </div>
-                </div>
-                <p>Running the build command with PowerShell syntax:</p>
-                <div className="bg-zinc-800 p-2 rounded-md font-mono text-xs mt-2">
-                    <p>Cancelled command: cd, npm run</p>
-                    <p>$ cd web; npm run build</p>
-                    <p className="text-muted-foreground">can be found in: C:\Users\HP\AppData\Local\npm-cache\_logs\...</p>
-                </div>
-             </div>
-             <div className="p-2 border-t border-border flex justify-end">
-                <Button>Review</Button>
-             </div>
-          </div>
         </div>
 
         {/* Bottom Terminal */}
-        <div className="h-32 border-t border-border">
+        <div className="h-48 border-t border-border">
           <Tabs defaultValue="terminal" className="h-full flex flex-col">
             <TabsList className="bg-zinc-900/50 justify-start rounded-none border-b border-border">
               <TabsTrigger value="problems">Problems</TabsTrigger>
